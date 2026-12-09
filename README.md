@@ -20,6 +20,24 @@ python3 design-src/build-designs.py
 
 ビルドは `docs/index.html` とデザイン各案を生成し、全HTMLのcanonical、`robots.txt`、`sitemap.xml` も更新します。CSS・JavaScript・画像は `docs/` にあるものをそのまま配信します。
 
+音声スクリプトのURLには内容から生成したハッシュを付けています。修正後に古いJavaScriptがキャッシュから読み込まれることを防ぎます。
+
+## 音の再生
+
+音は図形や再生ボタンを押したときだけ鳴ります。ヘッダーの「音 OFF」を押してオンにすると、440 Hzの短い確認音を鳴らします。再度押すと、予約された音も含めて停止します。
+
+iPhoneなどAudio Session APIに対応する環境では、ユーザー操作の中で`playback`を指定してからAudioContextを作成・再開します。Web Audioの既定のambient出力が消音設定に従う問題への対策です。[WebKitの開発者コメント](https://bugs.webkit.org/show_bug.cgi?id=251532#c6)を参照しています。非対応ブラウザでは通常のWeb Audioを使います。
+
+OSによる中断、閉じられたAudioContext、再開待ちのタイムアウトにも対応します。画面を離れたときは停止し、戻った後の次のタップで再開します。
+
+音声の回帰テストはNode.jsの標準機能で実行できます。停止中の再開、遅れて完了する処理、API非対応などを検査します。端末のスピーカーからの出音は実機での確認が必要です。
+
+```sh
+node --test tests/audio.test.mjs
+```
+
+## ローカルでの確認
+
 ローカルで確認する場合は、次のコマンドで `docs/` を配信します。
 
 ```sh

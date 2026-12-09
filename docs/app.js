@@ -24,6 +24,7 @@ function toneGroup(f) {
 let audioContext;
 let masterGain;
 let soundEnabled = false;
+let audioPending = false;
 let soundGeneration = 0;
 let toastTimer;
 const voices = new Set();
@@ -38,8 +39,17 @@ function toast(message) {
 }
 function updateSoundButton() {
   $('#sound-toggle').setAttribute('aria-pressed', String(soundEnabled));
-  $('#sound-label').textContent = soundEnabled ? '音 ON' : '音 OFF';
-  $('#sound-toggle').setAttribute('aria-label', soundEnabled ? 'すべての音を止めてオフにする' : '音をオンにする');
+  $('#sound-toggle').setAttribute('aria-busy', String(audioPending));
+  $('#sound-label').textContent = audioPending ? '準備中' : soundEnabled ? '音 ON' : '音 OFF';
+  $('#sound-toggle').setAttribute('aria-label', audioPending ? '音の準備を中止する' : soundEnabled ? 'すべての音を止めてオフにする' : '音をオンにして確認音を鳴らす');
+}
+function setAudioSession(type) {
+  // iOS Web Audio defaults to ambient, which can be muted by the Silent switch.
+  // This site explicitly plays sounds on request, so use the media playback route.
+  // https://bugs.webkit.org/show_bug.cgi?id=251532#c6
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = type;
+  } catch (_) { /* Optional API; ordinary Web Audio still works without it. */ }
 }
 function later(callback, delay) {
   const id = setTimeout(() => { soundTimers.delete(id); callback(); }, delay);
@@ -48,6 +58,7 @@ function later(callback, delay) {
 }
 function stopPlayback() {
   soundGeneration++;
+  audioPending = false;
   for (const id of soundTimers) clearTimeout(id);
   soundTimers.clear();
   for (const id of animationFrames) cancelAnimationFrame(id);
@@ -65,34 +76,69 @@ function stopPlayback() {
   $('#hero-wave-path').setAttribute('d', 'M0 35H500');
   drawWave($('#wave-432'), 432, 0);
   drawWave($('#wave-440'), 440, 0);
+  updateSoundButton();
 }
 async function unlockAudio() {
   const generation = soundGeneration;
   const AudioClass = window.AudioContext || window.webkitAudioContext;
+  if (document.hidden) return false;
   if (!AudioClass) {
+    soundEnabled = false;
+    updateSoundButton();
     toast('このブラウザは音の再生に対応していません');
     return false;
   }
+  let context;
+  let timeout;
+  audioPending = true;
+  updateSoundButton();
   try {
-    if (!audioContext) {
-      audioContext = new AudioClass();
-      masterGain = audioContext.createGain();
+    // Keep both the session selection and resume() inside the original tap/click.
+    setAudioSession('playback');
+    if (!audioContext || audioContext.state === 'closed') {
+      context = audioContext = new AudioClass();
+      masterGain = context.createGain();
       masterGain.gain.value = .5;
-      masterGain.connect(audioContext.destination);
+      masterGain.connect(context.destination);
+      context.onstatechange = () => {
+        if (context !== audioContext) return;
+        // Do not cancel the initial unlock while it is still in progress.
+        if (context.state !== 'running' && soundEnabled && !audioPending) {
+          stopPlayback();
+          soundEnabled = false;
+          updateSoundButton();
+        }
+      };
+    } else {
+      context = audioContext;
     }
-    // Called directly by a user gesture so iOS can unlock its audio context.
-    const resumePromise = audioContext.state === 'running' ? Promise.resolve() : audioContext.resume();
-    await resumePromise;
-    if (generation !== soundGeneration || document.hidden) return false;
-    if (audioContext.state !== 'running') throw new Error('Audio unavailable');
+    const resumePromise = context.state === 'running' ? Promise.resolve() : context.resume();
+    await Promise.race([
+      resumePromise,
+      new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Audio resume timed out')), 2500); }),
+    ]);
+    if (generation !== soundGeneration || document.hidden || context !== audioContext) return false;
+    if (context.state !== 'running') throw new Error('Audio unavailable');
     soundEnabled = true;
-    updateSoundButton();
     return true;
   } catch (_) {
+    if (generation !== soundGeneration) return false;
     soundEnabled = false;
-    updateSoundButton();
+    // A stalled/closed context must not make every subsequent tap fail as well.
+    if (context && context === audioContext) {
+      audioContext = undefined;
+      masterGain = undefined;
+      try { context.close().catch(() => {}); } catch (_) { /* already closed */ }
+    }
+    setAudioSession('auto');
     toast('音を再生できませんでした。もう一度押してみてください');
     return false;
+  } finally {
+    clearTimeout(timeout);
+    if (generation === soundGeneration) {
+      audioPending = false;
+      updateSoundButton();
+    }
   }
 }
 function scheduleTone(frequency, start, duration, normalization = 1) {
@@ -116,17 +162,28 @@ function scheduleTone(frequency, start, duration, normalization = 1) {
 async function playSound(notes, {duration=1.6, gap=0, elements=[], onNote} = {}) {
   stopPlayback();
   const generation = soundGeneration;
-  if (!await unlockAudio() || generation !== soundGeneration) return;
-  const start = audioContext.currentTime + .025;
-  const simultaneous = gap === 0 ? notes.length : 1;
-  notes.forEach((frequency, i) => {
-    const offset = gap * i;
-    scheduleTone(frequency, start + offset, duration, simultaneous);
-    later(() => {
-      if (elements[i]) markPlaying(elements[i], duration);
-      onNote?.(frequency, i);
-    }, (offset + .025) * 1000);
-  });
+  try {
+    if (!await unlockAudio() || generation !== soundGeneration) return false;
+    const start = audioContext.currentTime + .025;
+    const simultaneous = gap === 0 ? notes.length : 1;
+    notes.forEach((frequency, i) => {
+      const offset = gap * i;
+      scheduleTone(frequency, start + offset, duration, simultaneous);
+      later(() => {
+        if (elements[i]) markPlaying(elements[i], duration);
+        onNote?.(frequency, i);
+      }, (offset + .025) * 1000);
+    });
+    return true;
+  } catch (_) {
+    if (generation === soundGeneration) {
+      stopPlayback();
+      soundEnabled = false;
+      updateSoundButton();
+      toast('音を再生できませんでした。もう一度押してみてください');
+    }
+    return false;
+  }
 }
 function markPlaying(element, duration) {
   element.classList.remove('is-playing');
@@ -171,17 +228,26 @@ function animateWave(path, frequency, duration=1.6, hero=false) {
   animationFrames.add(lastId);
 }
 $('#sound-toggle').addEventListener('click', async () => {
-  if (soundEnabled) {
-    stopPlayback(); soundEnabled = false; updateSoundButton(); toast('音をオフにしました');
-  } else if (await unlockAudio()) toast('音をオンにしました。図形に触れてみてください');
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    stopPlayback(); soundEnabled = false; updateSoundButton();
-    audioContext?.suspend().catch(() => {});
+  if (soundEnabled || audioPending) {
+    turnSoundOff();
+    toast('音をオフにしました');
+  } else if (await playSound([440], {duration:.6})) {
+    toast('音をオンにしました。図形に触れてみてください');
   }
 });
-window.addEventListener('pagehide', () => { stopPlayback(); soundEnabled=false; updateSoundButton(); });
+function turnSoundOff() {
+  stopPlayback();
+  soundEnabled = false;
+  updateSoundButton();
+  setAudioSession('auto');
+  if (audioContext && audioContext.state !== 'closed') {
+    audioContext.suspend().catch(() => {});
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) turnSoundOff();
+});
+window.addEventListener('pagehide', turnSoundOff);
 
 $$('[data-hero-frequency]').forEach(button => {
   button.addEventListener('click', () => {

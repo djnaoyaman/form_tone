@@ -1,9 +1,12 @@
 """Build the adopted gallery and retain the original and three design studies."""
 from pathlib import Path
+from hashlib import sha256
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = (ROOT / 'design-src/base.html').read_text()
+APP_SCRIPT = 'app.js?v=' + sha256((ROOT / 'docs/app.js').read_bytes()).hexdigest()[:12]
+BASE = BASE.replace('src="./app.js"', f'src="./{APP_SCRIPT}"')
 DIRECTIONS = {
     'a': ('GALLERY', '音と形のギャラリー', '#f4f4f0'),
     'b': ('INSTRUMENT', '黒い音響装置', '#0b0b0b'),
@@ -78,7 +81,7 @@ def build_direction(letter, *, adopted=False):
     if not adopted:
         styles += '\n  <script>if(new URLSearchParams(location.search).get("preview")==="1")document.documentElement.classList.add("design-embed");</script>'
     html = html.replace('<link rel="stylesheet" href="./style.css">', styles, 1)
-    html = html.replace('src="./app.js"', f'src="{asset_root}app.js"')
+    html = html.replace(f'src="./{APP_SCRIPT}"', f'src="{asset_root}{APP_SCRIPT}"')
 
     if not adopted:
         html = html.replace('href="./designs/"', 'href="./"')
