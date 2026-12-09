@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://djnaoyaman.github.io/form_tone/sitemap.xml

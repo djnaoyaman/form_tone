@@ -1,0 +1,22 @@
+{
+  "brand_name": "FORM / TONE",
+  "adopted_direction": "A — GALLERY",
+  "logo_status": "Proposal 09 selected by user",
+  "logo_board": "docs/logos/formtone-logo-board.png",
+  "logo_board_grid": {
+    "columns": 4,
+    "rows": 5,
+    "numbering": "01–20, left to right, top to bottom"
+  },
+  "content_source": "design-src/base.html",
+  "generate_command": "python design-src/build-designs.py",
+  "main_page": "docs/index.html",
+  "original_page": "docs/original.html",
+  "comparison_page": "docs/designs/index.html",
+  "logo_page": "docs/logos/index.html",
+  "selected_logo": "09 — Three Shapes",
+  "logo_asset": "docs/assets/formtone-09.png",
+  "reference_site": "https://piergorelli.com/",
+  "deployment_repository": "djnaoyaman/form_tone",
+  "mina": "https://djnaoyaman.github.io/"
+}

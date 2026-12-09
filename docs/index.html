@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja" data-design="a" data-site="main">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f0">
+  <meta name="description" content="FORM / TONE は、音・形・数のつながりに触れる小さな実験室。三角形を鳴らし、12を分け、432 Hzと440 Hzを聴き比べながら、不思議を確かめます。">
+  <title>FORM / TONE｜音と形の小さな実験室</title>
+  <link rel="icon" type="image/svg+xml" href="./designs/mono-favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./designs/common.css">
+  <link rel="stylesheet" href="./designs/a.css">
+  <link rel="stylesheet" href="./designs/a-exhibits.css">
+  <link rel="stylesheet" href="./brand.css">
+  <script type="module" src="./terrain.js"></script>
+  <script type="module" src="./app.js"></script>
+  <link rel="canonical" href="https://djnaoyaman.github.io/form_tone/">
+</head>
+<body>
+  <a href="#main" class="skip-link">本文へ</a>
+  <header class="site-header">
+    <a class="brand form-tone-brand" href="#top" aria-label="FORM / TONE トップへ"><span class="brand-lockup" aria-hidden="true"><img src="./assets/formtone-09.png" width="2172" height="724" alt=""></span></a>
+    <nav class="desktop-nav" aria-label="実験の目次">
+      <a href="#divide">わける</a><a href="#shape">鳴らす</a><a href="#tuning">聴きくらべる</a><a href="#connections">つなぐ</a>
+    </nav>
+    <div class="header-actions"><a class="mina-link" href="https://djnaoyaman.github.io/" aria-label="MINAのサイトへ">MINA <span aria-hidden="true">↗</span></a>
+      <button class="sound-toggle" id="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M17 8q4 4 0 8M20 5q7 7 0 14"/><path class="sound-cross" d="m17 10 5 5m0-5-5 5"/></svg><span id="sound-label">音 OFF</span></button>
+      <details class="mobile-menu"><summary>目次</summary><nav aria-label="スマートフォンの目次"><a href="#divide">12を分ける</a><a href="#shape">かたちを鳴らす</a><a href="#harmony">和音をつくる</a><a href="#tuning">432と440</a><a href="#units">単位を変える</a><a href="#connections">数のつながり</a><a href="#notes">動画と出典</a><a class="mina-link" href="https://djnaoyaman.github.io/" aria-label="MINAのサイトへ">MINA <span aria-hidden="true">↗</span></a></nav></details>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><i id="reading-progress"></i></div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero wrap reference-hero" aria-labelledby="hero-title">
+      <canvas id="terrain-canvas" aria-hidden="true"></canvas>
+      <div class="hero-topline"><span lang="en">FORM / TONE — AN EXPERIMENT IN SOUND</span><span>かたち・すうじ・おと</span><span class="terrain-hint">線に触れると、景色が変わる。</span></div>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="hero-english" lang="en">See sound.</span><span class="hero-japanese">音は、かたちを<br>している？</span></h1>
+        <p class="hero-spec"><span class="status-dot" aria-hidden="true"></span><span>三角形からはじまる、音と数の小さな実験。</span></p>
+      </div>
+      <div class="hero-art" aria-label="触れる図形の楽器">
+        <div class="art-caption"><span lang="en">TOUCH TO PLAY</span><span>かたちを、ひとつ。</span></div>
+        <div class="hero-instruments">
+          <button class="hero-shape hero-triangle" data-hero-frequency="180" aria-label="三角形の数字を180ヘルツで鳴らす"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9 96 88H4Z"/></svg><span class="gallery-object-label"><span>三角形</span><span>180</span></span></button>
+          <button class="hero-shape hero-square" data-hero-frequency="360" aria-label="四角形の数字を360ヘルツで鳴らす"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80"/></svg><span class="gallery-object-label"><span>四角形</span><span>360</span></span></button>
+          <button class="hero-shape hero-pentagon" data-hero-frequency="540" aria-label="五角形の数字を540ヘルツで鳴らす"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 94 38 77 90H23L6 38Z"/></svg><span class="gallery-object-label"><span>五角形</span><span>540</span></span></button>
+        </div>
+        <div class="gallery-listening">
+          <div class="hero-frequency" aria-live="polite"><span id="hero-freq">180</span><span class="unit">Hz</span><span class="freq-note" id="hero-note">三角形を、音に。</span></div>
+          <svg class="hero-wave" viewBox="0 0 500 70" aria-hidden="true"><path id="hero-wave-path" d="M0 35H500"/></svg>
+        </div>
+      </div>
+      <div class="hero-foot"><p>かたちに触れる。数字が音になる。<br><span>見て、聴いて、不思議をたしかめよう。</span></p><div class="hero-ctas"><a href="#shape" class="button button-dark">かたちを鳴らす<span aria-hidden="true">↗</span></a><a href="#divide" class="button button-outline">はじめから試す<span aria-hidden="true">↓</span></a></div></div>
+    </section>
+
+    <section class="manifesto wrap" aria-labelledby="manifesto-title">
+      <div class="manifesto-meta"><span lang="en">A SMALL INVITATION</span><span>見る → 触る → 聴く</span></div>
+      <h2 id="manifesto-title" data-fill-lines><span>まず、触る。</span><span>それから、</span><span>「なぜ？」を考える。</span></h2>
+      <p class="manifesto-note">三角形。時計。ラの音。<br>ちがう世界のものを、数字でつないでみる。<br>音・形・数をめぐる、6つの実験。</p>
+    </section>
+
+    <section class="section wrap split-section" id="divide" aria-labelledby="divide-title">
+      <div class="section-copy">
+        <p class="eyebrow red">わける</p>
+        <h2 id="divide-title"><span class="oversize-number">12</span>は、<br>分けるのが<br>うまい。</h2>
+        <p>2人でも、3人でも、4人でも。<br>12個なら、きれいに分けられる。<br>では、13個にしたら？</p>
+        <div class="small-formula"><span>12</span><span>×</span><span>5</span><span>=</span><strong>60</strong></div>
+        <p class="small-text">時計にある60、円を測る360。<br>数の使いやすさは、暮らしの中に残っています。</p>
+      </div>
+      <div class="divide-experiment experiment" data-reveal>
+        <div class="control-row"><span class="control-label">いくつを</span><div class="segmented" id="total-options" aria-label="分ける数"><button data-total="12" aria-pressed="true">12個</button><button data-total="13" aria-pressed="false">13個</button><button data-total="60" aria-pressed="false">60個</button></div></div>
+        <div class="control-row"><span class="control-label">何人で</span><div class="divisor-options" id="divisor-options" aria-label="分ける人数"><button data-divisor="2" aria-pressed="false">2</button><button data-divisor="3" aria-pressed="true">3</button><button data-divisor="4" aria-pressed="false">4</button><button data-divisor="5" aria-pressed="false">5</button><button data-divisor="6" aria-pressed="false">6</button></div></div>
+        <div class="dot-board" id="dot-board" aria-label="12個を3人に分けた図"></div>
+        <div class="remainder" id="remainder"></div>
+        <div class="divide-result" aria-live="polite"><div class="division-equation" id="division-equation">12 ÷ 3 = 4</div><p id="division-caption">ひとり4こ。ぴったり。</p></div>
+      </div>
+      <details class="wide-detail"><summary>12と60は、どこから来た？ <span class="plus" aria-hidden="true"></span></summary><div class="detail-columns"><div><h3>時を数える、古い知恵。</h3><p>メソポタミアで発展した60進法は、シュメールやアッカドの数え方をバビロニアが受け継いだものです。現在も、1分60秒、1時間60分、角度の分・秒にその系譜が見えます。</p><p class="source-line"><a href="#ref-history">出典　St Andrews大学</a></p></div><div><h3>手の中にも、12と60。</h3><p>親指で、ほかの4本の指の節を3つずつ数えると12。もう一方の手の5本と組み合わせれば60まで数えられます。これは起源を説明する一つの説で、歴史上の確定事項ではありません。</p><div class="knuckle-count" aria-label="3節かける4本かける5本で60"><span>● ● ●<br>● ● ●<br>● ● ●<br>● ● ●</span><b>× 5 = 60</b></div></div></div></details>
+    </section>
+
+    <section class="section shape-section" id="shape" aria-labelledby="shape-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal><div><p class="eyebrow blue">鳴らす</p><h2 id="shape-title">かたちを、<br>鳴らしてみる。</h2></div><p>三角形の内角を、ぜんぶ足すと180度。<br>その「180」を、音の数字にしてみます。<br>角をひとつ増やすと、どうなるでしょう。</p></div>
+        <div class="shape-lab experiment" data-reveal>
+          <div class="lab-top"><div class="lab-tabs" role="tablist" aria-label="図形の種類"><button role="tab" aria-selected="true" aria-controls="lab-panel" id="tab-polygon" data-mode="polygon" tabindex="0">多角形</button><button role="tab" aria-selected="false" aria-controls="lab-panel" id="tab-solid" data-mode="solid" tabindex="-1">立体</button><button role="tab" aria-selected="false" aria-controls="lab-panel" id="tab-flower" data-mode="flower" tabindex="-1">円の重なり</button></div><span class="lab-label">SHAPE → NUMBER → SOUND</span></div>
+          <div class="lab-main" role="tabpanel" id="lab-panel" aria-labelledby="tab-polygon">
+            <div class="shape-side"><button class="shape-canvas" id="shape-canvas" aria-label="現在の図形の音を鳴らす"></button><div class="shape-name" id="shape-name">三角形</div><div class="lab-controls"><div id="polygon-controls" class="range-controls"><label for="polygon-range">角の数 <strong id="polygon-count">3</strong></label><button class="step-button" id="polygon-minus" aria-label="角をひとつ減らす">−</button><input id="polygon-range" type="range" min="3" max="9" value="3" aria-label="多角形の角の数"><button class="step-button" id="polygon-plus" aria-label="角をひとつ増やす">＋</button></div><div id="solid-controls" class="solid-controls" hidden><label for="solid-select">立体を選ぶ</label><div class="select-wrap"><select id="solid-select"><option value="tetra">正四面体</option><option value="cube">立方体</option><option value="octa">正八面体</option><option value="icosa">正二十面体</option><option value="dodeca">正十二面体</option></select></div><label class="rotation-label" for="solid-rotation">回す<input id="solid-rotation" type="range" min="0" max="360" value="25"></label></div><div id="flower-controls" class="range-controls" hidden><label for="flower-range">円の数 <strong id="flower-count">1</strong></label><button class="step-button" id="flower-minus" aria-label="円をひとつ減らす">−</button><input id="flower-range" type="range" min="1" max="7" value="1" aria-label="重ねる円の数"><button class="step-button" id="flower-plus" aria-label="円をひとつ増やす">＋</button></div></div><p class="micro">図形に触れても、音が鳴ります。</p></div>
+            <div class="number-side"><p class="small-label" id="sum-label">内角の合計</p><div class="angle-value"><span id="angle-value">180</span><span>°</span></div><div class="formula" id="shape-formula">(3 − 2) × 180 = 180</div><div class="assignment-line"><span>この数字を、Hzに割り当てる</span></div><button class="button button-blue play-shape" id="play-shape"><span class="play-icon" aria-hidden="true"></span><span id="play-shape-label">180 Hz を鳴らす</span></button><label class="checkbox-label"><input id="fold-octave" type="checkbox" checked><span>同じ高さの範囲にそろえる<small>180 Hz以上、360 Hz未満へ</small></span></label><p class="micro" id="octave-calculation">180 Hz のまま</p></div>
+          </div>
+          <p class="lab-discovery" id="lab-discovery" aria-live="polite">角をひとつ増やすたび、180ずつ大きくなります。</p>
+        </div>
+        <p class="method-note"><span class="note-mark">実験のルール</span>角度と周波数は、別の量です。このサイトでは、角度の数値をHzに割り当てて音をつくっています。図形そのものの固有の音を再現する実験ではありません。<a href="#ref-units">単位について</a></p>
+      </div>
+    </section>
+
+    <section class="section wrap harmony-section" id="harmony" aria-labelledby="harmony-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow red">かさねる</p><h2 id="harmony-title">別々のかたち。<br>同じ音の、仲間。</h2></div><p>180、360、540、720、900、1080。<br>並んだ数字は、180の1倍、2倍、3倍……。<br>高さをオクターブごとに下げると、<br>3つの音にまとまります。</p></div>
+      <div class="harmonic-keys" data-reveal id="harmonic-keys" aria-label="三角形から八角形までの音"></div>
+      <div class="harmony-action"><button class="button button-outline" id="play-series"><span class="play-icon" aria-hidden="true"></span>6つを順に聴く</button><span class="small-text">同じ範囲にそろえて再生</span></div>
+      <div class="chord-banner"><div class="chord-equation"><span class="chord-number red">4</span><span>:</span><span class="chord-number yellow-ink">5</span><span>:</span><span class="chord-number blue">6</span></div><div class="chord-copy"><h3>この比率が、長三和音。</h3><p>180・225・270 Hzを重ねると、<br>純正律の長三和音になります。</p></div><button class="chord-play" id="play-chord" aria-label="180、225、270ヘルツの長三和音を鳴らす"><span class="play-icon" aria-hidden="true"></span><span>和音を聴く</span></button></div>
+      <div class="discovery-box"><div><p class="small-label">もう一つ、試してみる。</p><h3>九角形を足すと？</h3><p id="ninth-result" aria-live="polite">同じ規則を、もう少し先へ。</p></div><button class="button button-dark" id="add-ninth">九角形も入れてみる</button><div class="ninth-extra" id="ninth-extra" hidden><span class="ninth-symbol" aria-hidden="true">7</span><p><strong>1260 ÷ 4 = 315 Hz</strong><br>180 Hzとの比は7/4。さっきの3つとは、別の音が加わりました。<br>「どこまで試すか」で、見える規則も変わります。</p><button class="button button-outline" id="play-seventh"><span class="play-icon" aria-hidden="true"></span>4つの音で聴く</button></div></div>
+      <details class="wide-detail"><summary>ピタゴラスと音の比率、F♯という名前について <span class="plus" aria-hidden="true"></span></summary><div class="detail-columns"><div><h3>弦の半分は、音の2倍。</h3><p>同じ材質・太さ・張力の弦なら、長さが半分になると基本振動数は2倍になり、1オクターブ高くなります。2対1のオクターブ、3対2の完全五度は、数の比で表せる音の関係です。</p><p>ただし、純正律・ピタゴラス音律・12平均律はそれぞれ異なります。ここで聴く4対5対6は、純正律の長三和音です。</p><p class="source-line"><a href="#ref-tuning">出典　John C. Baez</a></p></div><div><h3>180 Hzは、必ずF♯？</h3><p>動画ではF♯系の音として紹介されますが、音名とHzの対応は調律しだいです。A4を432 Hzにした12平均律でも、F♯3は約181.63 Hz。180 Hzとは少し異なります。</p><div class="ratio-table"><div><span>純正律の長三度</span><strong>5 / 4</strong></div><div><span>ピタゴラスの長三度</span><strong>81 / 64</strong></div><div><span>12平均律の長三度</span><strong>2<sup>1/3</sup></strong></div></div></div></div></details>
+    </section>
+
+    <section class="section tuning-section" id="tuning" aria-labelledby="tuning-title">
+      <div class="wrap"><div class="section-heading" data-reveal><div><p class="eyebrow yellow">聴きくらべる</p><h2 id="tuning-title">たった、<span class="yellow">8</span> Hz。<br>耳には、どう届く？</h2></div><p>同じ「ラ」でも、基準を変えると音が変わる。<br>音色も音量もそろえました。<br>まずは、交互に聴いてみてください。</p></div>
+        <div class="tuning-pair" data-reveal><button class="tuning-tone" data-tuning="432" aria-label="432ヘルツのラを2秒間聴く"><span class="tone-label">動画が注目する「ラ」</span><span class="tuning-number">432<span>Hz</span></span><svg viewBox="0 0 500 90" aria-hidden="true"><path id="wave-432"/></svg><span class="tone-play"><span class="play-icon" aria-hidden="true"></span>聴いてみる</span></button><span class="tuning-between" aria-hidden="true">&</span><button class="tuning-tone" data-tuning="440" aria-label="440ヘルツのラを2秒間聴く"><span class="tone-label">ISOの標準の「ラ」</span><span class="tuning-number">440<span>Hz</span></span><svg viewBox="0 0 500 90" aria-hidden="true"><path id="wave-440"/></svg><span class="tone-play"><span class="play-icon" aria-hidden="true"></span>聴いてみる</span></button></div>
+        <div class="tuning-bottom"><button class="button button-light" id="compare-tones"><span class="play-icon" aria-hidden="true"></span>432と440を交互に</button><p>差は約31.77セント。半音の約3分の1です。<br><span class="micro">図は波の模式図。同じ正弦波・同じ設定音量で再生します。</span></p></div>
+        <details class="wide-detail dark-detail"><summary>基準の高さと、音の並べ方は別のこと。 <span class="plus" aria-hidden="true"></span></summary><div class="detail-columns"><div><h3>432と440は、スタート地点。</h3><p>A4を何Hzにするかは、音の高さの基準です。ISO 16では440 Hzを標準としています。432 Hzはそれより約1.82%低い周波数です。</p><p>この聴き比べは、どちらの基準が「宇宙に正しい」かを決めるものではありません。まず確認できるのは、音の高さの違いです。</p><p class="source-line"><a href="#ref-iso">出典　ISO 16:1975</a></p></div><div><h3>調律は、音どうしの間隔。</h3><p>12平均律は、1オクターブを周波数の比が等しい12段階に分ける方法です。9 Hzずつ増やす「足し算」とは異なります。A4を432 Hzにすることと、純正律を使うことは別々に選べます。</p><p>ピタゴラスが現代のHzによるA4＝432を定めたという主張や、古代楽器の調律が一律に432 Hzだったという主張は、確認できた史料では裏付けられていません。</p></div></div></details>
+      </div>
+    </section>
+
+    <section class="section wrap units-section" id="units" aria-labelledby="units-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow blue">ものさしを変える</p><h2 id="units-title">数字が変わっても、<br>月は縮まない。</h2></div><p>動画に登場する、月の「2160マイル」。<br>kmで測ったら、どんな数字になるでしょう。<br>変わるのは、月？ それとも、ものさし？</p></div>
+      <div class="unit-experiment experiment" data-reveal><div class="unit-visual"><div class="moon" aria-hidden="true"><span></span><span></span><span></span></div><div class="diameter-line" aria-hidden="true"></div><span class="small-label">月の平均直径</span></div><div class="unit-readout"><div class="segmented" id="unit-options" aria-label="月の直径の単位"><button data-unit="mi" aria-pressed="true">マイル</button><button data-unit="km" aria-pressed="false">km</button></div><div class="moon-value"><span id="moon-value">2,159.1</span><span class="moon-unit" id="moon-unit">mi</span></div><p id="moon-caption" aria-live="polite">動画の「2160」は、近い概数です。</p><p class="micro">NASAの平均半径1,737.4 kmを2倍して計算。<br>1マイル＝1.609344 km。<a href="#ref-moon">出典</a></p></div></div>
+      <div class="unit-observation"><span class="red">同じものでも、数字は変わる。</span><p>数の一致を見つけたら、単位も見てみる。<br>それだけで、不思議の輪郭が少しはっきりします。</p></div>
+      <details class="wide-detail"><summary>太陽の864,000と、432の二乗も確かめる <span class="plus" aria-hidden="true"></span></summary><div class="detail-columns"><div><h3>太陽も、同じものさしで。</h3><p>NASAの平均半径から計算した太陽の直径は1,391,400 km。マイルにすると約864,576 miです。動画の864,000 miは、ぴったり一致する測定値ではなく近い概数です。</p><p class="source-line"><a href="#ref-sun">出典　NASA Sun Fact Sheet</a></p></div><div><h3>432²と光速は、近いけれど。</h3><p>432²＝186,624。真空中の光速は正確に299,792,458 m/sで、マイル毎秒なら約186,282.397 mi/s。数値の差は約0.183%です。ここにも、単位の選択と近似があります。</p><p class="source-line"><a href="#ref-light">出典　BIPM</a></p></div></div></details>
+    </section>
+
+    <section class="section connections-section" id="connections" aria-labelledby="connections-title"><div class="wrap">
+      <div class="section-heading" data-reveal><div><p class="eyebrow red">つなぐ</p><h2 id="connections-title">数は、いろんな<br>場所にいる。</h2></div><p>時計にも。空にも。神話にも。<br>似た数字を見つけたら、<br>「どんなつながり？」を開いてみる。</p></div>
+      <div class="number-select" id="number-select" aria-label="中心となる数を選ぶ"><button data-hub="12" aria-pressed="false">12</button><button data-hub="60" aria-pressed="false">60</button><button data-hub="432" aria-pressed="true">432</button><button data-hub="2160" aria-pressed="false">2160</button><button data-hub="144000" aria-pressed="false">144,000</button></div>
+      <div class="connection-layout" data-reveal><div class="number-map" id="number-map"><svg class="map-lines" viewBox="0 0 600 500" aria-hidden="true"><path d="M300 250 300 63M300 250 534 250M300 250 300 438M300 250 66 250"/></svg><div class="map-center"><span class="small-label">この数から</span><strong id="map-center-value">432</strong></div><div id="map-nodes"></div></div><div class="connection-story" aria-live="polite"><span class="relation-type" id="relation-type">計算</span><h3 id="connection-title">1日の中に、432。</h3><p class="connection-equation" id="connection-equation">432 × 200 = 86,400</p><p id="connection-body">24時間×60分×60秒で、1日は86,400秒。432が現れるのは、時間を「秒」で表したときの数の関係です。</p><p class="micro" id="connection-note">周囲の数に触れると、つながりが開きます。</p></div></div>
+      <div class="map-legend"><span><i class="legend-calculation"></i>計算でつながる</span><span><i class="legend-convention"></i>数え方・慣習でつながる</span><span><i class="legend-approximation"></i>近似でつながる</span><span><i class="legend-interpretation"></i>動画の解釈でつながる</span></div>
+      <div class="factor-nine"><div><p class="small-label">FACTOR 9</p><h3>9を足すと、<br>また9がいる。</h3></div><div class="factor-interactive"><div class="factor-equation" id="factor-equation" aria-live="polite"><strong>216</strong><span>2 + 1 + 6 = 9</span></div><div class="factor-actions"><button class="step-button" id="factor-minus" aria-label="9を引く">−9</button><button class="step-button" id="factor-plus" aria-label="9を足す">＋9</button><button class="text-link" id="factor-reset">216に戻す</button></div></div><p>9の倍数は、十進法で各桁を足していくと9に戻ります。これは数の表し方の性質。9 Hzずつ増やすとき、音程の比率は一定ではありません。</p></div>
+    </div></section>
+
+    <section class="section wrap notes-section" id="notes" aria-labelledby="notes-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">もう少し、知る</p><h2 id="notes-title">不思議の、<br>その先へ。</h2></div><p>この実験室の出発点は、映像作品<br><i lang="en">Sonic Geometry</i>。<br>動画で語られることと、ここで確かめたことを、<br>それぞれ辿れるようにしました。</p></div>
+      <div class="source-film" data-reveal><div class="film-emblem" aria-hidden="true"><svg viewBox="0 0 160 150"><circle cx="80" cy="75" r="60"/><path d="M80 15 132 105H28Z"/><rect x="38" y="33" width="84" height="84"/></svg></div><div><p class="small-label">着想のもとになった動画</p><h3 lang="en">Sonic Geometry<br><span>The Language of Frequency and Form</span></h3><p>Written by Eric Rankin<br>Directed & Produced by Alanna Luna</p></div><a class="button button-outline" href="https://www.youtube.com/watch?v=FY74AFQl2qQ" target="_blank" rel="noopener noreferrer">元の動画を見る</a></div>
+      <div class="video-chapters">
+        <details><summary><span class="chapter-time">00:12–03:48</span><span>普遍言語、12と60、シュメール</span><span class="plus" aria-hidden="true"></span></summary><div><p>動画は、数学・幾何学・周波数を宇宙の普遍言語と捉える仮説から始まります。12か月、1ダース、12インチ、黄道12宮などの反復と、古代メソポタミアの数の文化を結びつけます。</p><p>60進法の歴史は資料で確認できます。アヌンナキを宇宙からの訪問者とし、知識の伝達を語る部分は動画の解釈です。考古学的に確認された来訪の記録としては扱っていません。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=12s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">03:49–06:23</span><span>ピタゴラスと、432への注目</span><span class="plus" aria-hidden="true"></span></summary><div><p>弦の長さと音の高さ、2対1や3対2の比率から、27・54・108・216・432という倍化の系列へ。動画は古代楽器との符合にも注目します。</p><p>比率で音を捉えることと、現代の秒を用いた「432 Hz」を指定することは別です。このサイトでは倍化を計算として扱い、古代の普遍的な432 Hz調律は確定した歴史としていません。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=229s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">06:24–12:22</span><span>平面、立体、円の重なりと音</span><span class="plus" aria-hidden="true"></span></summary><div><p>角度の合計をHzに見立てると、選ばれた図形の値が長三和音の関係に集まる、という動画の中心部分です。</p><p>ここでは多角形の内角和、立体の各面の内角和、円の個数×360を区別しました。円の360度は一周の回転角です。さらに九角形と正十二面体も加え、三和音に収まらない例まで試せます。円の重なりは個数による計算で、交点や重なった部分の角度を足したものではありません。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=384s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">12:23–13:36</span><span>440 Hz、平均律、Factor 9</span><span class="plus" aria-hidden="true"></span></summary><div><p>動画は、基準音の440 Hz化、平均律の普及、「9」を軸にした数の格子の見落としを、関係に気づきにくい理由として挙げます。</p><p>このサイトでは、基準周波数・音律・9刻みの足し算を別々に扱っています。9の倍数の各桁を足す性質は十進法に由来し、図形や周波数だけの法則ではありません。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=743s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">13:37–18:48</span><span>2160、天体、歳差、インテグラトロン</span><span class="plus" aria-hidden="true"></span></summary><div><p>立方体の2160、月や太陽のマイル値、25,920年という大周期、1日の86,400秒へ。動画では、ジョージ・ヴァン・タッセルのコンタクト体験やインテグラトロンも話題になります。</p><p>25,920÷12＝2160、25,920÷60＝432は計算として正しい関係です。一方、地球の歳差は約26,000年で、25,920年を固定的な精密値とはしていません。f＝1/Tは周波数と周期の定義上の関係ですが、来訪者との接触や宇宙的なメッセージの証明とは別です。昼と夜が常に43,200秒ずつになるわけでもありません。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=817s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">18:49–21:11</span><span>144,000、神話、建築の象徴</span><span class="plus" aria-hidden="true"></span></summary><div><p>動画は12×12＝144を手がかりに、1440、144,000、マヤ暦、聖書、ピラミッド、432,000年のユガの象徴へと話を広げます。</p><p>マヤ暦の1バクトゥン＝144,000日は資料で確認できます。大ピラミッドの外装石が144,000枚だったという数、ドル紙幣やフリーメイソンを絡めた数の操作は、このサイトでは未検証の動画内の主張・象徴解釈として紹介しています。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=1129s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+        <details><summary><span class="chapter-time">21:12–22:04 / 22:27–</span><span>意識のシフト、そして音のパートへ</span><span class="plus" aria-hidden="true"></span></summary><div><p>結びは、数の符合が意識の新しい段階を示すのではないかという問い。水瓶座の時代やマヤのサイクルと関連づけ、後半のトーンのパートへ移ります。</p><p>これは作品の思想的なメッセージです。数の一致そのものから、人類の意識の変化が科学的に立証されるわけではありません。このサイトの音は独自に合成した正弦波で、動画の音源の転載ではありません。章の時刻は提供された要約に基づきます。</p><a href="https://www.youtube.com/watch?v=FY74AFQl2qQ&t=1272s" target="_blank" rel="noopener noreferrer">この場面を動画で見る</a></div></details>
+      </div>
+      <details class="references"><summary>計算と、参考にした資料 <span class="plus" aria-hidden="true"></span></summary><div class="references-body"><p>表示値は記載の資料または式から計算しています。図形の音は数値を周波数へ割り当てたもの。図と波形は理解のための模式図です。</p><ul><li id="ref-units"><a href="https://www.nist.gov/pml/special-publication-330/sp-330-section-2" target="_blank" rel="noopener noreferrer">NIST — SI units</a><span>Hzはs⁻¹。角度と周波数は異なる量。</span></li><li id="ref-history"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/" target="_blank" rel="noopener noreferrer">University of St Andrews — Babylonian numerals</a><span>60進法の歴史と起源の諸説。</span></li><li id="ref-polygons"><a href="https://openstax.org/books/contemporary-mathematics/pages/10-4-polygons-perimeter-and-circumference" target="_blank" rel="noopener noreferrer">OpenStax — Polygons, Perimeter, and Circumference</a><span>n角形の内角和 (n−2)×180°。</span></li><li id="ref-tuning"><a href="https://math.ucr.edu/home/baez/tuning_book/" target="_blank" rel="noopener noreferrer">John C. Baez — The Mathematics of Tuning Systems</a><span>音律と周波数比。純正律とピタゴラス音律の区別。</span></li><li id="ref-iso"><a href="https://www.iso.org/standard/3601.html" target="_blank" rel="noopener noreferrer">ISO 16:1975 — Standard tuning frequency</a><span>標準のAを440 Hzとする規格。</span></li><li id="ref-moon"><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener noreferrer">NASA — Moon Fact Sheet</a><span>平均半径1,737.4 kmから直径を計算。</span></li><li id="ref-sun"><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener noreferrer">NASA — Sun Fact Sheet</a><span>平均半径695,700 kmから直径を計算。</span></li><li id="ref-precession"><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/" target="_blank" rel="noopener noreferrer">NASA — Reference Systems</a><span>地球の歳差の周期は約26,000年。</span></li><li id="ref-maya"><a href="https://maya.nmai.si.edu/sites/default/files/resources/The%20Maya%20Calendar%20System.pdf" target="_blank" rel="noopener noreferrer">Smithsonian — The Maya Calendar System</a><span>長期暦の1バクトゥン＝144,000日。</span></li><li id="ref-light"><a href="https://www.bipm.org/en/si-base-units/metre" target="_blank" rel="noopener noreferrer">BIPM — Metre</a><span>真空中の光速299,792,458 m/s。</span></li><li><a href="https://www.sonicgeometry.org/" target="_blank" rel="noopener noreferrer">Sonic Geometry — 作品公式サイト</a><span>原作の紹介・クレジット。作品の主張を知るための資料。</span></li></ul><p class="micro">セント差＝1200×log₂(440/432)。オクターブ調整は、周波数を2倍・半分にして180 Hz以上360 Hz未満にそろえています。和音の基準は180 Hzで、A4＝432 Hzの12平均律を再現するものではありません。</p></div></details>
+    </section>
+
+    <section class="closing"><div class="wrap"><span class="closing-shapes" aria-hidden="true"><i></i><i></i><i></i></span><p>不思議は、<br>さわると、<br>もっとおもしろい。</p><a href="#shape" class="button button-dark">もう一度、鳴らす<span class="play-icon" aria-hidden="true"></span></a></div></section>
+  </main>
+  <footer class="site-footer wrap"><div class="footer-brand"><a class="brand form-tone-brand" href="#top" aria-label="FORM / TONE トップへ"><span class="brand-lockup" aria-hidden="true"><img src="./assets/formtone-09.png" width="2172" height="724" alt=""></span></a><p lang="en">AN EXPERIMENT IN SOUND, FORM &amp; NUMBER.</p></div><div class="footer-links"><p lang="en">EXPLORE</p><a href="#shape">かたちを鳴らす</a><a href="#notes">動画と参考資料</a><a href="./logos/">ロゴのスタディ</a></div><div class="footer-links"><p lang="en">ELSEWHERE</p><a href="https://djnaoyaman.github.io/">MINA ↗</a></div><div class="footer-wordmark" aria-hidden="true">Form. Tone.</div><div class="footer-bottom"><span>FORM / TONE · 2026</span><span>音を鳴らすには、図形や再生ボタンに触れてください。</span></div></footer>
+  <div class="audio-toast" id="audio-toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript-message">図形や音の実験にはJavaScriptを有効にしてください。本文と参考資料はそのまま読めます。</div></noscript>
+</body>
+</html>

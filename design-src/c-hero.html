@@ -1,0 +1,37 @@
+    <section id="top" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">音と形の、小さな実験室</p>
+        <h1 id="hero-title" aria-label="音。形。数。">
+          <span class="c-title-line"><span>音<span class="c-title-dot">。</span></span><small>耳で。</small></span>
+          <span class="c-title-line"><span>形<span class="c-title-dot">。</span></span><small>目で。</small></span>
+          <span class="c-title-line"><span>数<span class="c-title-dot">。</span></span><small>手で。</small></span>
+        </h1>
+        <p class="hero-description">三角形。時計。ラの音。<br>ちがう世界を、数字でつなぐ。</p>
+        <a href="#shape" class="button button-dark">かたちを鳴らしてみる<span class="play-icon" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-art" aria-label="触れる図形の楽器">
+        <div class="art-caption"><span>三つの図形、三つの音。</span><span>触れてみてください。</span></div>
+        <div class="c-art-rules" aria-hidden="true"><i></i><i></i></div>
+        <div class="c-shape-grid">
+        <button class="hero-shape hero-triangle" data-hero-frequency="180" aria-label="三角形の数字を180ヘルツで鳴らす">
+          <svg viewBox="0 0 240 220" aria-hidden="true"><path d="M120 12 233 207H7Z"/></svg>
+          <span class="c-shape-tag">180</span>
+        </button>
+        <button class="hero-shape hero-square" data-hero-frequency="360" aria-label="四角形の数字を360ヘルツで鳴らす">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184"/></svg>
+          <span class="c-shape-tag">360</span>
+        </button>
+        <button class="hero-shape hero-pentagon" data-hero-frequency="540" aria-label="五角形の数字を540ヘルツで鳴らす">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <defs><pattern id="c-pentagon-stripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="10" fill="currentColor"/></pattern></defs>
+            <path d="M110 7 208 78 171 194H49L12 78Z" fill="url(#c-pentagon-stripes)"/>
+            <path class="c-pentagon-outline" d="M110 7 208 78 171 194H49L12 78Z" fill="none"/>
+          </svg>
+          <span class="c-shape-tag">540</span>
+        </button>
+        </div>
+        <div class="hero-frequency" aria-live="polite"><span id="hero-freq">180</span><span class="unit">Hz</span><span class="freq-note" id="hero-note">三角形を、音に。</span></div>
+        <svg class="hero-wave" viewBox="0 0 500 70" aria-hidden="true"><path id="hero-wave-path" d="M0 35H500"/></svg>
+        <span class="art-bottom">同じ数字が、別のものになる。</span>
+      </div>
+    </section>
