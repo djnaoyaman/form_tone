@@ -1,0 +1,23 @@
+[data-mina-consent]:not(:empty) {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  font-size: .875rem;
+  line-height: 1.85;
+  text-align: center;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+[data-mina-consent] .mina-details:not([hidden]) { display: block; margin-top: .5rem; }
+[data-mina-consent] .mina-choice {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  padding: .5rem .75rem;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+[data-mina-consent] .mina-choice:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[data-mina-consent] .mina-choice:disabled { opacity: .6; cursor: default; }
