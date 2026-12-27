@@ -140,8 +140,19 @@ for page in pages:
     elif relative.endswith('/index.html'):
         relative = relative[:-len('index.html')]
     canonical = PAGES_URL + quote(relative, safe='/')
+    # Preserve the two hand-authored pages on rebuild, including their consent controls.
+    asset_root = '../' * (len(page.relative_to(PAGES_ROOT).parts) - 1) or './'
     content = canonical_pattern.sub('', page.read_text(encoding='utf-8'))
-    content = content.replace('</head>', f'  <link rel="canonical" href="{canonical}">\n</head>', 1)
+    content = re.sub(r'\s*<link rel="stylesheet" href="(?:\.\.?/)+mina-measure\.css">', '', content)
+    content = re.sub(r'\s*<script defer src="(?:\.\.?/)+mina-measure\.js"></script>', '', content)
+    metadata = (
+        f'\n  <link rel="canonical" href="{canonical}">\n'
+        f'  <link rel="stylesheet" href="{asset_root}mina-measure.css">\n'
+        f'  <script defer src="{asset_root}mina-measure.js"></script>\n</head>'
+    )
+    content = re.sub(r'\s*</head>', lambda _: metadata, content, count=1)
+    if 'data-mina-consent' not in content:
+        content = content.replace('</body>', '  <div data-mina-consent></div>\n</body>', 1)
     page.write_text(content, encoding='utf-8')
     entry = ET.SubElement(urlset, '{http://www.sitemaps.org/schemas/sitemap/0.9}url')
     ET.SubElement(entry, '{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text = canonical
