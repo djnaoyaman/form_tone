@@ -1,0 +1,52 @@
+{
+  "version": "2.1.0",
+  "site_url": "https://djnaoyaman.github.io/form_tone/",
+  "source_mode": "generated",
+  "public_root": "docs",
+  "analytics_mode": "consent",
+  "loader": "mina-measure.js",
+  "exclude": [],
+  "required_files": [
+    "index.html",
+    "sitemap.xml",
+    "robots.txt",
+    "mina-measure.js",
+    "designs/a.html",
+    "logos/index.html",
+    "app.js",
+    "geometry.js",
+    "mina-measure.css"
+  ],
+  "required_repo_files": [
+    "design-src/a-hero.html",
+    "design-src/a-manifesto.html",
+    "design-src/b-hero.html",
+    "design-src/base.html",
+    "design-src/brand-decisions.json",
+    "design-src/build-designs.py",
+    "design-src/c-hero.html",
+    "tests/audio.test.mjs",
+    "tests/measurement.test.mjs"
+  ],
+  "live_samples": [
+    "mina-measure.js",
+    "designs/a.html",
+    "logos/index.html",
+    "app.js",
+    "geometry.js",
+    "mina-measure.css"
+  ],
+  "samples": [
+    "designs/a.html",
+    "logos/index.html"
+  ],
+  "interaction": "toggle",
+  "selector": "#sound-toggle",
+  "source": "design-src/",
+  "build_commands": [
+    [
+      "python3",
+      "design-src/build-designs.py"
+    ]
+  ]
+}
