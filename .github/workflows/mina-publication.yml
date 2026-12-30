@@ -39,6 +39,11 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 .mina/publish_guard.py --base "$BASE_SHA" --report "$RUNNER_TEMP/mina-publication-report.json"
+      - name: Compare every file from the currently deployed release before approving the change
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .mina/live.py --preflight
       - name: Install decoder for changed images
         if: steps.risk.outputs.raster == 'true'
         run: python3 -m pip install Pillow
